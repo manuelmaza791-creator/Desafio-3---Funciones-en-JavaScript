@@ -72,34 +72,54 @@
     })
 
 
-    // ----------------  Otro script para cambiar color con teclas  -------------------
+    // ----------------  Otro script para cambiar color con teclas agregando un div aplicando una funcion  -------------------
 
-    function cambiarColor2(elemento, color) {
-        elemento.style.backgroundColor = color;
+    function agregarElemento(){
+        const nuevoDiv = document.createElement("div");
+        nuevoDiv.id = "cuadro-dinamico";
+        nuevoDiv.style.width = "200px";
+        nuevoDiv.style.height = "200px";
+        nuevoDiv.style.border = "5px solid black";
+        nuevoDiv.style.backgroundColor = "white";
+        
+        // Seleccionamos el container para meter el div ahí
+        const contenedor = document.querySelector(".container")
+        contenedor.appendChild(nuevoDiv);
+        return nuevoDiv;
+
     }
 
-    const elemento2 = document.getElementById("key2");
+    const elemento2 = agregarElemento();
+
+
+    function cambiarColor2(ele, color) {
+        ele.style.backgroundColor = color;
+    }
+
+document.addEventListener("keydown", function(event) {
+    // Usamos 'toLowerCase()' para simplificar y no repetir if/A/a
+    const tecla = event.key.toLowerCase();
+    
+    if (tecla === "q") cambiarColor2(elemento2, 'purple');
+    if (tecla === "w") cambiarColor2(elemento2, 'grey');
+    if (tecla === "e") cambiarColor2(elemento2, 'brown');
+});
 
 
     document.addEventListener("keydown", function(event) {
+        // Usamos 'toLowerCase()' para simplificar y no repetir if/A/a
+        const tecla = event.key.toLowerCase();
 
-        if (event.key === "q" || event.key === "Q") {
+        if (tecla === "q") cambiarColor2(elemento2, 'purple');
 
-            cambiarColor(elemento2, 'purple');
-        }
+        if (tecla === "w") cambiarColor2(elemento2, 'grey');
 
-        if (event.key === "w" || event.key === "W") {
-            cambiarColor(elemento2, 'grey');
-        }
-
-        if (event.key === "e" || event.key ===  "E") {
-            cambiarColor(elemento2, 'brown')
-        }
+        if (tecla === "e")  cambiarColor2(elemento2, 'brown')
+        
          
     })
 
-
-
+    
 
 
 //function pintar_negro(elementId) {
